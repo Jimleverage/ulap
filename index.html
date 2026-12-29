@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-tone="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulap: six soft Filipino cookies, one for each part of the day</title>
+<meta name="description" content="Barako at 5 am, calamansi at noon, ube at 9 pm. Snap a cookie in half, fill a box of six, and order it from Baguio. A sample shop.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ulap: six soft Filipino cookies">
+<meta property="og:description" content="Scroll and each cookie breaks open. Fill a box of six and order it from Baguio. A sample shop.">
+<meta property="og:url" content="https://jimleverage.github.io/ulap/">
+<meta property="og:image" content="https://jimleverage.github.io/ulap/a/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d9b3bd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M15 3a13 13 0 0 0 0 26l-2-5 3-4-3-5 3-4-2-4z' fill='%23b07a42'/%3E%3Cpath d='M19 4a13 13 0 0 1 0 25l-2-5 3-4-3-5 3-4-2-4z' fill='%238a5528'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/daruma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mulish.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/sky-barako.webp" as="image" media="(min-width:1100px)">
+<link rel="preload" href="a/sky-barako-m.webp" as="image" media="(max-width:1099px)">
+<link rel="modulepreload" href="scene.js">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#box">Skip to the box</a>
+<div id="flatsky" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="logo" href="#day" aria-label="Ulap, back to the start">Ulap</a>
+  <nav aria-label="Main"><a href="#how">How it comes</a><a href="#ask">Questions</a></nav>
+  <a class="mybox" id="mybox" href="#box"><span>My box</span><span class="dots" id="dots" aria-hidden="true"></span><b id="n">0 of 6</b></a>
+</header>
+
+<main>
+<section id="day" aria-label="Six cookies, from morning to night">
+  <div id="stage">
+    <div class="left" id="left">
+      <div class="intro"><h1>Snap one in half</h1><p>Six Filipino cookies with soft middles, one for each part of the day. A box of six is ₱540. Scroll to break each one open.</p></div>
+      <div class="hour" aria-hidden="true"><p class="big" id="hBig"></p><p id="hSay"></p></div>
+    </div>
+    <img id="flat" alt="" hidden>
+    <p class="hint" id="hint"><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M18 10H3M8 4l-6 6 6 6M30 10h15M40 4l6 6-6 6"/></svg>Keep scrolling, or pull it apart</p>
+    <div class="card" id="card">
+      <div class="words" id="words" aria-live="polite"><h2 id="cN"></h2><p id="cD"></p><p class="mid" id="cM"></p></div>
+      <div class="acts"><button class="btn" id="add" type="button">Put it in my box</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="box" aria-labelledby="boxH">
+  <div class="wrap two">
+    <div class="tray" id="tray"><img src="a/box.webp" alt="An open cardboard box with six paper-lined spaces" width="1100" height="757" loading="lazy"><div id="slots"></div></div>
+    <div class="fill">
+      <h2 id="boxH">Fill your box</h2>
+      <p id="boxP" aria-live="polite"></p>
+      <ul id="list"></ul>
+      <div class="acts"><a class="btn" id="toOrder" href="#order">Order this box</a><button class="btn line" id="each" type="button">One of each</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="howH">
+  <div class="wrap">
+    <div class="tell">
+      <img class="macro" src="a/barako-o.webp" alt="A barako cookie broken in half, condensed milk stretching between the halves" width="900" height="694" loading="lazy">
+      <h2 id="howH">Baked while you sleep</h2>
+      <dl>
+        <div><dt>2 am</dt><dd>We bake only the boxes ordered the day before.</dd></div>
+        <div><dt>5 am</dt><dd>Your box is closed while the cookies are still warm.</dd></div>
+        <div><dt>8 am</dt><dd>Riders leave for Baguio and La Trinidad. Metro Manila boxes take the night bus and arrive the next morning.</dd></div>
+        <div><dt>At home</dt><dd>Ten seconds in the microwave and the middle runs again. They keep five days in the box, or two months in the freezer.</dd></div>
+      </dl>
+      <div id="ask">
+        <h2>Before you order</h2>
+        <details><summary>What is in them?</summary><p>All six have wheat, egg and milk. Mangga also has cashews, and all six are baked in the same kitchen.</p></details>
+        <details><summary>How big is one?</summary><p>About as wide as your palm, 110 grams. One is enough for merienda. Two people can share it, that is why it snaps.</p></details>
+        <details><summary>Can I send a box as a gift?</summary><p>Yes. Put their address in the order and write a note. We copy it by hand and leave the price out.</p></details>
+        <details><summary>What if it arrives broken?</summary><p>Send a photo the same day and we bake you a new box for the next morning. If you broke it yourself, that is how it works.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order" aria-labelledby="orderH">
+  <div class="wrap">
+    <div class="sheet">
+      <form id="form" novalidate>
+        <h2 id="orderH">Where should it land?</h2>
+        <div class="sum"><div class="minis" id="minis"></div><p id="sumP"></p></div>
+        <div class="pair">
+          <p><label for="fDay">Delivery day</label><select id="fDay"></select></p>
+          <div class="grp" role="group" aria-labelledby="qL"><span class="lab" id="qL">Boxes like this</span><div class="step"><button type="button" id="less" aria-label="One box less">&minus;</button><output id="qty" aria-live="polite">1</output><button type="button" id="more" aria-label="One box more">+</button></div></div>
+        </div>
+        <fieldset><legend>Where to</legend>
+          <label class="pick"><input type="radio" name="area" value="80" checked><span>Baguio, La Trinidad<b>₱80</b></span></label>
+          <label class="pick"><input type="radio" name="area" value="180"><span>Metro Manila<b>₱180</b></span></label>
+        </fieldset>
+        <div class="pair">
+          <p><label for="fName">Your name</label><input id="fName" autocomplete="name"><span class="err" id="eName"></span></p>
+          <p><label for="fTel">Mobile number</label><input id="fTel" type="tel" autocomplete="tel" placeholder="0917 555 0101"><span class="err" id="eTel"></span></p>
+        </div>
+        <p><label for="fAdd">Address</label><input id="fAdd" autocomplete="street-address"><span class="err" id="eAdd"></span></p>
+        <p><label for="fNote">Gift note, if it is a gift</label><input id="fNote" maxlength="120"></p>
+        <label class="tick bump"><input type="checkbox" id="fDrip"><span><b>Add barako drip bags, ₱150</b>Five cups of the same Batangas coffee we bake with.</span></label>
+        <label class="tick"><input type="checkbox" id="fText" checked><span>Text me when the rider leaves.</span></label>
+        <div class="total"><p>Total <b id="tot"></b></p><button class="btn" type="submit" id="send">Order my box</button></div>
+        <p class="err" id="eBox" role="alert"></p>
+        <p class="small">This is a sample shop. Nothing you type leaves this page, and nothing is charged.</p>
+      </form>
+      <div id="thanks" hidden>
+        <h2 id="thH" tabindex="-1">Your box is on the list</h2>
+        <p id="thP"></p>
+        <div class="minis" id="thM"></div>
+        <h3>What a real shop would send next</h3>
+        <ol id="thL"></ol>
+        <button class="btn line" id="again" type="button">Fill another box</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>“Ulap” is Tagalog for cloud. Ulap is a made-up shop, and the prices are examples. A sample funnel by <a href="https://jimleverage.github.io/jimuel/">Jimuel Pararuan</a>.</p>
+    <p>The cookies began as 3D scans of real cookies by <a href="https://sketchfab.com/3d-models/7e8ae4ada87f4bf498e1979a1231cf90" rel="noopener">Baton72</a> (Barako), <a href="https://sketchfab.com/3d-models/ad187b48edd24196bbf2ab14435c16d3" rel="noopener">Casarome</a> (Pandan), <a href="https://sketchfab.com/3d-models/1bbcdb1d6dd34bfe8c9176ccfb7d5c3c" rel="noopener">kimsiwon</a> (Calamansi), <a href="https://sketchfab.com/3d-models/5e8abbb3a6154789bfef01635ef689e5" rel="noopener">baemk__831</a> (Tablea), <a href="https://sketchfab.com/3d-models/5907e9c9d6d84c6ca4df3057b302d95d" rel="noopener">choisunmi01</a> (Mangga), <a href="https://sketchfab.com/3d-models/1e75f224cd604cd89803fceeca8b0d12" rel="noopener">S_Miller</a> (Ube), shared under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. The dough colors, toppings and middles were added for this page. The skies are real photos from <a href="https://polyhaven.com/hdris/skies" rel="noopener">Poly Haven</a>, free to use (CC0), and each one also lights its cookie. The first idea came from a picture of “Sky Cookie” by Kris Anfalova on MotionSites. No code or pictures from it are used here.</p>
+  </div>
+</footer>
+</body>
+</html>
